@@ -97,6 +97,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)   // Icons extendend
     implementation(libs.hilt.android)                               // Implementación de Hilt
     implementation(libs.hilt.navigation.compose)                    // Integración con Jetpack Compose
+    implementation(libs.kotlinx.serialization.json)
     ksp(libs.hilt.compiler)                                         // KSP
 
 

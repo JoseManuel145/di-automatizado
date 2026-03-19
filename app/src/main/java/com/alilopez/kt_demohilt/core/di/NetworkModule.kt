@@ -14,9 +14,19 @@ object NetworkModule {
     @Provides
     @Singleton
     @JsonPlaceHolderRetrofit
-    fun provideRetrofit(): Retrofit {
+    fun provideJSONRetrofit(): Retrofit {
         return Retrofit.Builder()
             .baseUrl("https://jsonplaceholder.typicode.com/")
+            .addConverterFactory(GsonConverterFactory.create())
+            .build()
+    }
+
+    @Provides
+    @Singleton
+    @PokemonRetrofit
+    fun providePKMNRetrofit(): Retrofit {
+        return Retrofit.Builder()
+            .baseUrl("https://pokeapi.co/api/v2/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
     }

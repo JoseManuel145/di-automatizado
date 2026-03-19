@@ -28,12 +28,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
 import com.alilopez.demo.features.jsonplaceholder.presentation.components.PostsCard
 import com.alilopez.demo.features.jsonplaceholder.presentation.viewmodels.PostsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PostsScreen(viewModel : PostsViewModel = hiltViewModel()) {
+fun PostsScreen(
+    navController: NavController,
+    viewModel : PostsViewModel = hiltViewModel()
+    ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -41,7 +45,7 @@ fun PostsScreen(viewModel : PostsViewModel = hiltViewModel()) {
             TopAppBar(
                 title = { Text("JSON Place Holder") },
                 navigationIcon = {
-                    IconButton(onClick = {  }) {
+                    IconButton(onClick = { navController.navigateUp() }) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = "Atras"
